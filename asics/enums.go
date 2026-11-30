@@ -1,15 +1,15 @@
 package main
 
-type AsicRate int
+type AsicType int
 
 const (
-	AsicRateUndefined AsicRate = iota
-	AsicRateS9
-	AsicRateL3PLUS
-	AsicRateDR100
-	AsicRateA4PLUS
-	AsicRateL21
-	AsicRateD3
+	AsicTypeUndefined AsicType = iota
+	AsicTypeS9
+	AsicTypeL3PLUS
+	AsicTypeDR100
+	AsicTypeA4PLUS
+	AsicTypeL21
+	AsicTypeD3
 )
 
 type CryptType int

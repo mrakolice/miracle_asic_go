@@ -3,16 +3,17 @@ package main
 import (
 	"time"
 
+	"gorm.io/datatypes"
 	"gorm.io/gorm"
 )
 
 type Asic struct {
 	gorm.Model
 
-	ClientId  int
-	AsicType  string
-	CryptType string
-	AlgType   string
+	ClientId      int
+	AsicType      AsicType      `gorm:"type:int;default:0"`
+	CryptType     CryptType     `gorm:"type:int;default:0"`
+	AlgorithmType AlgorithmType `gorm:"type:int;default:0"`
 
 	Name             string
 	IpAddress        string
@@ -21,7 +22,7 @@ type Asic struct {
 	Password         string
 	Status           string
 	DefaultRate      float64
-	Measure          string
+	Measure          MeasureType `gorm:"type:int;default:0"`
 	MinerName        string
 	FullRate         float64
 	StopUpdate       bool
@@ -46,7 +47,7 @@ type AsicInfo struct {
 	MinerName string
 	HostName  string
 	FullRate  float64
-	JsonData  string
+	JsonData  datatypes.JSON
 
 	Asic *Asic
 	Pool Pool
@@ -57,7 +58,7 @@ type ChainInfo struct {
 	Temperature  float64
 	Frequency    float64
 	Rate         float64
-	Measure      string
+	Measure      MeasureType `gorm:"type:int;default:0"`
 	AllChips     int
 	WrongChips   int
 	WorkingChips int
@@ -77,7 +78,7 @@ type AsicTypeRate struct {
 	gorm.Model
 	TypeRate    string
 	DefaultRate float64
-	Measure     string
+	Measure     MeasureType `gorm:"type:int;default:0"`
 }
 
 type Farm struct {
