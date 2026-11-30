@@ -9,7 +9,7 @@ import (
 type Asic struct {
 	gorm.Model
 
-	СlientId  int
+	ClientId  int
 	AsicType  string
 	CryptType string
 	AlgType   string
