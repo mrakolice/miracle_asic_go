@@ -1,4 +1,4 @@
-package main
+package internal
 
 import (
 	"time"
@@ -76,7 +76,7 @@ type FanInfo struct {
 
 type AsicTypeRate struct {
 	gorm.Model
-	TypeRate    string
+	AsicType    AsicType
 	DefaultRate float64
 	Measure     MeasureType `gorm:"type:int;default:0"`
 }
